@@ -1,3 +1,4 @@
+import { PageHeading } from '@/src/components/ui/PageHeading';
 import { AlertCircle, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -122,16 +123,13 @@ export function CatalogPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Page Header */}
-      <div className="border-b border-slate-200 pb-8 dark:border-slate-800">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Course Catalog
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          Search accredited technical courses by discipline, skill topic, or complexity level. Every course includes structured modules and lab verification.
-        </p>
+      <div className="pb-2">
+        <PageHeading eyebrow="THE COURSE COLLECTION" title="Skills for what comes next.">
+          Explore practical courses, find your level, and build a learning path that fits your goals.
+        </PageHeading>
 
         {/* Search & Filter Controls */}
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
           <div className="relative md:col-span-6">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
@@ -141,7 +139,7 @@ export function CatalogPage() {
               type="search"
               value={searchQuery}
               onChange={(e) => updateFilters({ q: e.target.value })}
-              placeholder="Search by title, code (NET-201), or skill (OSPF, Kubernetes)..."
+              placeholder="Search a course, topic, or skill..."
               aria-label="Search courses"
               className="pl-10 pr-9"
             />
@@ -188,14 +186,13 @@ export function CatalogPage() {
         {/* Category Segmented Tabs */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
           <div
-            role="tablist"
+            role="group"
             aria-label="Course categories"
             className="flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-900"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={selectedCategory === 'all'}
+                            aria-pressed={selectedCategory === 'all'}
               onClick={() => updateFilters({ category: 'all' })}
               className={cn(
                 'rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer',
@@ -210,8 +207,7 @@ export function CatalogPage() {
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === cat.id}
+                                aria-pressed={selectedCategory === cat.id}
                 onClick={() => updateFilters({ category: cat.id })}
                 className={cn(
                   'rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer',
@@ -226,7 +222,7 @@ export function CatalogPage() {
           </div>
 
           <div className="flex items-center gap-3 text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            <span>
+            <span role="status" aria-live="polite">
               {loading ? 'Loading courses...' : `${courses.length} ${courses.length === 1 ? 'course' : 'courses'} shown`}
             </span>
             {hasActiveFilters && (

@@ -16,8 +16,8 @@ export function CourseCard({ course, instructor }: CourseCardProps) {
   const enrolled = isEnrolledInCourse(course.id);
 
   return (
-    <SpotlightCard className="group flex h-full flex-col transition-colors hover:border-slate-300 dark:hover:border-slate-700">
-      <Link to={`/courses/${course.slug}`} className="block focus-visible:outline-none">
+    <SpotlightCard className="group flex h-full flex-col transition-colors hover:border-blue-300 dark:hover:border-slate-700">
+      <Link to={`/courses/${course.slug}`} aria-label={`View ${course.title}`} className="block rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
         <CourseVisual course={course} className="border-b border-slate-100 dark:border-slate-800" />
       </Link>
 
@@ -67,14 +67,14 @@ export function CourseCard({ course, instructor }: CourseCardProps) {
           </div>
 
           {/* Action Footer */}
-          <div className="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-            <span className="font-mono-tabular text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <span className="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               {course.priceUsd === 0 ? 'Free Track' : `$${course.priceUsd}`}
             </span>
 
             <Link
               to={`/courses/${course.slug}`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 whitespace-nowrap shrink-0 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 whitespace-nowrap shrink-0 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
             >
               <span>{enrolled ? 'Enrolled · Syllabus' : 'View Course'}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />

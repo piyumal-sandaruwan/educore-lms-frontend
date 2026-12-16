@@ -48,13 +48,13 @@ export function LoginPage() {
     <div className="mx-auto flex min-h-[calc(100vh-14rem)] max-w-5xl items-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left: Sign In Form */}
-        <Card className="lg:col-span-7">
+        <Card className="overflow-hidden border-t-4 border-t-blue-600 lg:col-span-7">
           <CardContent className="p-7 sm:p-9">
             <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Sign in to EduCore
+              Welcome back.
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              Access your enrolled courses, lab checkpoints, and workspace role.
+              Your next milestone is waiting. Pick up where you left off.
             </p>
 
             {error && (
@@ -132,7 +132,7 @@ export function LoginPage() {
         </Card>
 
         {/* Right: One-Click Demo Role Access */}
-        <Card className="bg-slate-50/60 lg:col-span-5 dark:bg-slate-900/60">
+        <Card className="auth-aside lg:col-span-5">
           <CardContent className="flex h-full flex-col justify-between p-7">
             <div>
               <p className="font-mono-tabular text-xs font-semibold text-blue-600 dark:text-blue-400">
@@ -142,7 +142,7 @@ export function LoginPage() {
                 Explore with a preconfigured role
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                This frontend uses a local service layer persisted in browser localStorage. Select any persona below to test role switching immediately.
+                Take a look around before signing in. Choose a demo profile to explore the courses and workspaces available to each role.
               </p>
 
               <div className="mt-6 space-y-3">

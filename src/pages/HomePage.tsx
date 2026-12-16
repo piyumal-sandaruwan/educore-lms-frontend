@@ -56,13 +56,13 @@ export function HomePage() {
   return (
     <div className="divide-y divide-slate-200 dark:divide-slate-800">
       {/* 1. Hero Section + Full-Width Proof Strip */}
-      <section className="bg-white dark:bg-slate-950">
+      <section className="hero-panel bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-10 xl:grid-cols-12">
             {/* Hero Left Copy */}
-            <div className="flex flex-col justify-center lg:col-span-6">
-              <p className="text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400">
-                EduCore Technical Academy · Cohort 2026
+            <div className="flex flex-col justify-center xl:col-span-6">
+              <p className="section-eyebrow">
+                YOUR NEXT CHAPTER STARTS HERE
               </p>
               <h1
                 className="mt-3 font-display font-bold tracking-tight text-slate-900 dark:text-white"
@@ -72,10 +72,10 @@ export function HomePage() {
                   textWrap: 'balance',
                 }}
               >
-                <BlurText text="Applied engineering training built for real infrastructure." />
+                <BlurText text="Build real skills. Shape what comes next." />
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                Master enterprise networking, Kubernetes cloud architecture, security operations, and distributed software systems through guided packet labs, structured curricula, and industry-recognized certifications.
+                Turn curiosity into capability. Explore hands-on courses in networking, cloud, security, and software engineering — with a clear path from your first lesson to your next milestone.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -83,14 +83,14 @@ export function HomePage() {
                   to="/courses"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
                 >
-                  <span>Browse Course Catalog</span>
+                  <span>Find your next course</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/tracks"
                   className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 text-sm font-medium text-slate-800 whitespace-nowrap shrink-0 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                 >
-                  Explore Learning Tracks
+                  Explore learning tracks
                 </Link>
               </div>
 
@@ -107,20 +107,25 @@ export function HomePage() {
             </div>
 
             {/* Hero Right Media (16:9 / full height balanced split) */}
-            <div className="lg:col-span-6">
-              <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+            <div className="xl:col-span-6">
+              <div className="relative aspect-[5/4] max-h-[460px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900">
                 <img
                   src="/src/assets/images/hero_educore_campus_1797445267884.jpg"
                   alt="Engineers collaborating at the EduCore technical training studio"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent p-6 pt-20 text-white">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">Learn by doing</p>
+                  <p className="mt-2 font-display text-xl font-semibold">Real projects. Practical confidence.</p>
+                  <p className="mt-2 text-sm text-slate-200">Guided labs for the systems you’ll build tomorrow.</p>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Full-width 4-column proof strip directly below hero */}
-          <div className="mt-12 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 md:grid-cols-4 dark:border-slate-800">
+          <div className="mt-12 grid grid-cols-2 gap-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-6 md:grid-cols-4 dark:border-slate-800 dark:bg-slate-900/60">
             <div>
               <p className="font-display text-2xl font-bold text-slate-900 tabular-nums sm:text-3xl dark:text-white">
                 <CountUp to={48200} suffix="+" />
@@ -163,7 +168,7 @@ export function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Core Curriculum Disciplines
+                Find your direction
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
                 Structured specializations designed around production infrastructure responsibilities.
@@ -185,7 +190,7 @@ export function HomePage() {
                 <FadeContent key={cat.id} delay={idx * 40}>
                   <Link
                     to={`/courses?category=${cat.id}`}
-                    className="group flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors duration-150 hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+                    className="course-surface group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors duration-150 hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
                   >
                     <div>
                       <div className="flex items-center justify-between">
@@ -220,7 +225,7 @@ export function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Featured Certification Courses
+                A great place to start
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
                 Instructor-authored courses combining recorded technical briefings, packet labs, and graded checkpoints.
@@ -271,7 +276,7 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              Verified Outcomes from Engineering Teams
+              Built for your next breakthrough
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               Measured operational improvements reported by cohort graduates across enterprise infrastructure teams.
@@ -319,7 +324,7 @@ export function HomePage() {
                 Ready to start a structured technical track?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Create a free learner account or switch between Student, Instructor, and Admin demo roles in the workspace sidebar to explore EduCore.
+                Choose a subject, follow a learning track, and build your skills one lesson at a time. Create a free demo account to save the courses that interest you.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">

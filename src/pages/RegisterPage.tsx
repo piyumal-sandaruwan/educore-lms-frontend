@@ -59,13 +59,13 @@ export function RegisterPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-14rem)] max-w-5xl items-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12">
-        <Card className="lg:col-span-7">
+        <Card className="overflow-hidden border-t-4 border-t-blue-600 lg:col-span-7">
           <CardContent className="p-7 sm:p-9">
             <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Create your EduCore account
+              Start your next chapter.
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              Register a local demo profile to save course enrollments and switch workspaces.
+              Create a demo account to save courses and explore your learning workspace.
             </p>
 
             {error && (
@@ -195,7 +195,7 @@ export function RegisterPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-slate-50/60 lg:col-span-5 dark:bg-slate-900/60">
+        <Card className="auth-aside lg:col-span-5">
           <CardContent className="p-7">
             <p className="font-mono-tabular text-xs font-semibold text-blue-600 dark:text-blue-400">
               EduCore Membership
