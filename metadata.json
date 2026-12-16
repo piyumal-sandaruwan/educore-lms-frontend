@@ -1,0 +1,6 @@
+{
+  "name": "EduCore LMS",
+  "description": "Enterprise technical training and certification learning management system for networking, cloud architecture, cybersecurity, and software engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
