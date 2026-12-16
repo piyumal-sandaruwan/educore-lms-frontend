@@ -27,7 +27,7 @@ export function BlurText({ text, className, delayStepMs = 35 }: BlurTextProps) {
           key={`${word}-${index}`}
           style={{ transitionDelay: `${index * delayStepMs}ms` }}
           className={cn(
-            'inline-block transition-[opacity,transform,filter] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            'motion-reduce-visible inline-block transition-[opacity,transform,filter] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
             mounted
               ? 'opacity-100 translate-y-0 blur-0'
               : 'opacity-0 translate-y-1.5 blur-[2px]'

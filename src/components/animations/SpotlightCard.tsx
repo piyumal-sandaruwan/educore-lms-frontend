@@ -29,7 +29,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setCoords((prev) => ({ ...prev, active: false }))}
       className={cn(
-        'relative overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 dark:border-slate-800 dark:bg-slate-900',
+        'course-surface relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-[border-color,box-shadow] duration-200 dark:border-slate-800 dark:bg-slate-900',
         className
       )}
     >
@@ -41,7 +41,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
           background: `radial-gradient(320px circle at ${coords.x}px ${coords.y}px, rgba(37, 99, 235, 0.06), transparent 70%)`,
         }}
       />
-      <div className="relative z-10 h-full">{children}</div>
+      <div className="relative z-10 flex flex-1 flex-col">{children}</div>
     </div>
   );
 }

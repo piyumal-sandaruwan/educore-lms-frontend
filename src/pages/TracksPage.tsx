@@ -1,3 +1,4 @@
+import { PageHeading } from '@/src/components/ui/PageHeading';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -23,13 +24,10 @@ export function TracksPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="border-b border-slate-200 pb-8 dark:border-slate-800">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Structured Learning Tracks
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          Follow curated multi-course sequences from foundational protocols to advanced production architecture.
-        </p>
+      <div className="pb-2">
+        <PageHeading eyebrow="A CLEAR PATH FORWARD" title="One goal. A guided learning path.">
+          Build momentum with curated course sequences, from the fundamentals to real-world systems.
+        </PageHeading>
       </div>
 
       {loading ? (

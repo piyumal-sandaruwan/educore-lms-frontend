@@ -3,12 +3,12 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/src/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap shrink-0 transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap shrink-0 transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
   {
     variants: {
       variant: {
         primary:
-          'bg-blue-600 text-white hover:bg-blue-700 active:scale-[0.99] dark:bg-blue-500 dark:hover:bg-blue-600',
+          'bg-blue-600 text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/20 active:scale-[0.99] dark:bg-blue-600 dark:hover:bg-blue-500',
         indigo:
           'bg-indigo-600 text-white hover:bg-indigo-700 active:scale-[0.99] dark:bg-indigo-500 dark:hover:bg-indigo-600',
         secondary:
@@ -20,8 +20,8 @@ const buttonVariants = cva(
       },
       size: {
         sm: 'h-9 px-3.5 text-xs',
-        md: 'h-10 px-5 text-sm',
-        lg: 'h-11 px-6 text-sm',
+        md: 'h-11 px-5 text-sm',
+        lg: 'h-12 px-6 text-sm',
       },
     },
     defaultVariants: {
