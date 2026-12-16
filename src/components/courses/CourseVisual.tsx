@@ -1,155 +1,206 @@
 import { useState } from 'react';
 import { cn } from '@/src/lib/utils';
-import type { CourseDto } from '@/src/types/lms';
+import type { CourseDto, InstructorDto } from '@/src/types/lms';
 
 interface CourseVisualProps {
-  course: Pick<CourseDto, 'title' | 'code' | 'categoryName' | 'coverImageUrl' | 'visualPattern'>;
+  course: Pick<
+    CourseDto,
+    'title' | 'code' | 'categoryName' | 'level' | 'durationHours' | 'priceUsd' | 'isFeatured' | 'visualPattern'
+  >;
+  instructor?: Pick<InstructorDto, 'fullName' | 'avatarUrl' | 'initials'>;
+  compact?: boolean;
+  size?: 'sm' | 'md';
   className?: string;
 }
 
-function TechnicalBlueprintSvg({
+function BackgroundGeometry({
   pattern,
-  code,
+  isPrimary,
 }: {
   pattern: CourseDto['visualPattern'];
-  code: string;
+  isPrimary: boolean;
 }) {
-  if (pattern === 'network') {
-    return (
-      <svg viewBox="0 0 400 225" className="h-full w-full" aria-hidden="true">
-        <defs>
-          <pattern id={`grid-${code}`} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="400" height="225" fill={`url(#grid-${code})`} />
-        <g stroke="currentColor" strokeWidth="1.5" fill="none" className="text-blue-600/70 dark:text-blue-400/70">
-          <line x1="90" y1="68" x2="200" y2="112" />
-          <line x1="310" y1="68" x2="200" y2="112" />
-          <line x1="90" y1="162" x2="200" y2="112" />
-          <line x1="310" y1="162" x2="200" y2="112" />
-          <line x1="90" y1="68" x2="310" y2="68" strokeDasharray="4 4" />
-        </g>
-        <g className="fill-white stroke-blue-600 dark:fill-slate-900 dark:stroke-blue-400" strokeWidth="2">
-          <rect x="176" y="92" width="48" height="40" rx="6" />
-          <circle cx="90" cy="68" r="14" />
-          <circle cx="310" cy="68" r="14" />
-          <circle cx="90" cy="162" r="14" />
-          <circle cx="310" cy="162" r="14" />
-        </g>
-        <text x="200" y="116" textAnchor="middle" className="fill-blue-700 dark:fill-blue-300 text-[10px] font-mono font-semibold">
-          CORE
-        </text>
-      </svg>
-    );
-  }
+  const strokeClass = isPrimary
+    ? 'stroke-white/15'
+    : 'stroke-blue-600/12 dark:stroke-blue-400/15';
 
-  if (pattern === 'devops' || pattern === 'cloud') {
+  if (pattern === 'cloud' || pattern === 'devops') {
     return (
-      <svg viewBox="0 0 400 225" className="h-full w-full" aria-hidden="true">
-        <defs>
-          <pattern id={`grid-${code}`} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="400" height="225" fill={`url(#grid-${code})`} />
-        <g className="stroke-indigo-600/70 dark:stroke-indigo-400/70" strokeWidth="1.5" fill="none">
-          <rect x="64" y="48" width="272" height="130" rx="8" strokeDasharray="5 4" />
-          <path d="M125 114 H175 M225 114 H275" />
+      <svg
+        viewBox="0 0 240 160"
+        className="pointer-events-none absolute right-2 top-1 h-full w-3/4"
+        aria-hidden="true"
+      >
+        <g fill="none" strokeWidth="1.5" className={strokeClass}>
+          <circle cx="145" cy="78" r="54" />
+          <circle cx="145" cy="78" r="30" />
+          <line x1="91" y1="78" x2="199" y2="78" />
+          <line x1="145" y1="24" x2="145" y2="132" />
         </g>
-        <g className="fill-white stroke-indigo-600 dark:fill-slate-900 dark:stroke-indigo-400" strokeWidth="1.75">
-          <rect x="80" y="90" width="46" height="48" rx="6" />
-          <rect x="176" y="84" width="48" height="60" rx="6" />
-          <rect x="274" y="90" width="46" height="48" rx="6" />
-        </g>
-        <text x="200" y="118" textAnchor="middle" className="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-mono font-semibold">
-          SLO
-        </text>
       </svg>
     );
   }
 
   if (pattern === 'security') {
     return (
-      <svg viewBox="0 0 400 225" className="h-full w-full" aria-hidden="true">
-        <defs>
-          <pattern id={`grid-${code}`} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="400" height="225" fill={`url(#grid-${code})`} />
-        <g className="stroke-blue-600/50 dark:stroke-blue-400/50" strokeWidth="1.5" fill="none">
-          <circle cx="200" cy="112" r="72" strokeDasharray="6 4" />
-          <circle cx="200" cy="112" r="46" />
+      <svg
+        viewBox="0 0 240 160"
+        className="pointer-events-none absolute right-2 top-1 h-full w-3/4"
+        aria-hidden="true"
+      >
+        <g fill="none" strokeWidth="1.5" className={strokeClass}>
+          <rect x="92" y="26" width="110" height="106" rx="12" />
+          <path d="M147 44 L178 58 V84 C178 103 165 117 147 124 C129 117 116 103 116 84 V58 L147 44 Z" />
         </g>
-        <path
-          d="M200 72 L232 86 V114 C232 135 218 150 200 158 C182 150 168 135 168 114 V86 L200 72 Z"
-          className="fill-white stroke-blue-600 dark:fill-slate-900 dark:stroke-blue-400"
-          strokeWidth="2"
-        />
-        <text x="200" y="118" textAnchor="middle" className="fill-blue-700 dark:fill-blue-300 text-[10px] font-mono font-semibold">
-          mTLS
-        </text>
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 400 225" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <pattern id={`grid-${code}`} width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />
-        </pattern>
-      </defs>
-      <rect width="400" height="225" fill={`url(#grid-${code})`} />
-      <g className="fill-white stroke-blue-600 dark:fill-slate-900 dark:stroke-blue-400" strokeWidth="1.75">
-        <rect x="78" y="64" width="104" height="96" rx="6" />
-        <rect x="218" y="64" width="104" height="96" rx="6" />
-      </g>
-      <g className="stroke-slate-400/60 dark:stroke-slate-600" strokeWidth="1.5">
-        <line x1="94" y1="92" x2="166" y2="92" />
-        <line x1="94" y1="112" x2="152" y2="112" />
-        <line x1="94" y1="132" x2="160" y2="132" />
-        <line x1="234" y1="92" x2="306" y2="92" />
-        <line x1="234" y1="112" x2="290" y2="112" />
-        <line x1="182" y1="112" x2="218" y2="112" />
+    <svg
+      viewBox="0 0 240 160"
+      className="pointer-events-none absolute right-2 top-1 h-full w-3/4"
+      aria-hidden="true"
+    >
+      <g fill="none" strokeWidth="1.5" className={strokeClass}>
+        <rect x="86" y="28" width="112" height="96" rx="10" />
+        <line x1="86" y1="54" x2="198" y2="54" />
+        <line x1="122" y1="28" x2="122" y2="124" />
+        <line x1="160" y1="28" x2="160" y2="124" />
+        <line x1="86" y1="88" x2="198" y2="88" />
       </g>
     </svg>
   );
 }
 
-export function CourseVisual({ course, className }: CourseVisualProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+export function CourseVisual({
+  course,
+  instructor,
+  compact = false,
+  size = 'md',
+  className,
+}: CourseVisualProps) {
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
-  if (course.coverImageUrl && !imgFailed) {
-    return (
-      <div
-        className={cn(
-          'relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-800',
-          className
-        )}
-      >
-        <img
-          src={course.coverImageUrl}
-          alt={course.title}
-          referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-        />
-      </div>
-    );
-  }
+  const isPrimaryBlue = course.isFeatured && course.priceUsd === 0;
+  const lastName =
+    instructor?.fullName?.split(' ').slice(-1)[0]?.toUpperCase() ?? 'FACULTY';
+
+  const bannerHeight =
+    size === 'sm' ? 'h-28 p-3' : compact ? 'h-32 p-3.5' : 'h-36 p-4';
 
   return (
     <div
       className={cn(
-        'relative aspect-video w-full overflow-hidden bg-slate-100 text-slate-700 dark:bg-slate-800/80 dark:text-slate-300',
+        'relative flex w-full flex-col justify-between overflow-hidden select-none',
+        bannerHeight,
+        isPrimaryBlue
+          ? 'bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white'
+          : 'bg-gradient-to-br from-slate-100 via-blue-50/70 to-slate-200/70 text-zinc-900 dark:from-zinc-900 dark:via-zinc-800/90 dark:to-zinc-900 dark:text-zinc-50',
         className
       )}
     >
-      <TechnicalBlueprintSvg pattern={course.visualPattern} code={course.code} />
-      <div className="pointer-events-none absolute bottom-3 left-4 font-mono-tabular text-xs font-medium text-slate-500 dark:text-slate-400">
-        {course.code} · {course.categoryName}
+      <BackgroundGeometry pattern={course.visualPattern} isPrimary={isPrimaryBlue} />
+
+      {/* Top Row: Track Tag + Stamp + Price Tag */}
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span
+          className={cn(
+            'font-mono-tabular text-[10px] font-semibold tracking-wider uppercase',
+            isPrimaryBlue
+              ? 'text-blue-100'
+              : 'text-zinc-500 dark:text-zinc-400'
+          )}
+        >
+          {course.level === 'Beginner' ? 'Foundation' : 'Platform'}
+        </span>
+
+        <div className="flex items-center gap-1.5">
+          <span
+            className={cn(
+              'hidden sm:inline-block -rotate-3 rounded border px-1.5 py-0.5 font-mono-tabular text-[9px] font-bold tracking-wider uppercase shadow-2xs',
+              isPrimaryBlue
+                ? 'border-white/30 bg-white text-blue-700'
+                : 'border-blue-200 bg-white text-blue-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-blue-300'
+            )}
+          >
+            {course.code}
+          </span>
+
+          <span
+            className={cn(
+              'rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase',
+              course.priceUsd === 0
+                ? isPrimaryBlue
+                  ? 'bg-white/20 text-white'
+                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                : isPrimaryBlue
+                ? 'bg-white/15 text-white'
+                : 'bg-white/90 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200'
+            )}
+          >
+            {course.priceUsd === 0 ? 'Free' : `$${course.priceUsd}`}
+          </span>
+        </div>
+      </div>
+
+      {/* Middle Row: Bold Title + Instructor Portrait */}
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p
+            className={cn(
+              'line-clamp-2 font-bold uppercase tracking-tight',
+              compact ? 'text-sm leading-tight' : 'text-[15px] leading-tight'
+            )}
+          >
+            {course.title}
+          </p>
+        </div>
+
+        {instructor && (
+          <div
+            className={cn(
+              'shrink-0 overflow-hidden rounded-full border-2 shadow-xs',
+              compact ? 'h-10 w-10' : 'h-12 w-12',
+              isPrimaryBlue
+                ? 'border-white/40 bg-blue-800'
+                : 'border-white bg-zinc-200 dark:border-zinc-700 dark:bg-zinc-800'
+            )}
+          >
+            {instructor.avatarUrl && !avatarFailed ? (
+              <img
+                src={instructor.avatarUrl}
+                alt={instructor.fullName}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div
+                className={cn(
+                  'flex h-full w-full items-center justify-center text-xs font-bold',
+                  isPrimaryBlue
+                    ? 'bg-blue-900/60 text-white'
+                    : 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-100'
+                )}
+              >
+                {instructor.initials}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Stamp */}
+      <div
+        className={cn(
+          'relative z-10 font-mono-tabular text-[10px] font-medium tracking-wider uppercase',
+          isPrimaryBlue
+            ? 'text-blue-100/90'
+            : 'text-zinc-500 dark:text-zinc-400'
+        )}
+      >
+        {lastName} · {course.durationHours}H
       </div>
     </div>
   );

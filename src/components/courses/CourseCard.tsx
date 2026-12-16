@@ -9,19 +9,20 @@ import type { CourseDto, InstructorDto } from '@/src/types/lms';
 interface CourseCardProps {
   course: CourseDto;
   instructor?: InstructorDto;
+  compact?: boolean;
 }
 
-export function CourseCard({ course, instructor }: CourseCardProps) {
+export function CourseCard({ course, instructor, compact = false }: CourseCardProps) {
   const { isEnrolledInCourse } = useAuth();
   const enrolled = isEnrolledInCourse(course.id);
 
   return (
     <SpotlightCard className="group flex h-full flex-col transition-colors hover:border-blue-300 dark:hover:border-slate-700">
       <Link to={`/courses/${course.slug}`} aria-label={`View ${course.title}`} className="block rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
-        <CourseVisual course={course} className="border-b border-slate-100 dark:border-slate-800" />
+        <CourseVisual course={course} instructor={instructor} size={compact ? 'sm' : 'md'} className="border-b border-slate-100 dark:border-slate-800" />
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className={compact ? 'flex flex-1 flex-col justify-between p-4' : 'flex flex-1 flex-col justify-between p-5'}>
         <div>
           {/* Unboxed clean metadata line (zero pill capsules) */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-500 dark:text-slate-400">

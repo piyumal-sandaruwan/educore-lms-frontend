@@ -9,9 +9,6 @@ interface CountUpProps {
   className?: string;
 }
 
-/**
- * React Bits-inspired tabular numeral CountUp animation.
- */
 export function CountUp({
   to,
   decimals = 0,
@@ -25,10 +22,14 @@ export function CountUp({
   const elRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       setValue(to);
       return;
     }
+
     const el = elRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setValue(to);
@@ -57,6 +58,7 @@ export function CountUp({
       },
       { threshold: 0.2 }
     );
+
     observer.observe(el);
     return () => observer.disconnect();
   }, [to, durationMs]);

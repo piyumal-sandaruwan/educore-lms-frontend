@@ -58,9 +58,8 @@ export function HomePage() {
       {/* 1. Hero Section + Full-Width Proof Strip */}
       <section className="hero-panel bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-center gap-10 xl:grid-cols-12">
-            {/* Hero Left Copy */}
-            <div className="flex flex-col justify-center xl:col-span-6">
+          <div className="max-w-3xl">
+            <div className="flex flex-col justify-center">
               <p className="section-eyebrow">
                 YOUR NEXT CHAPTER STARTS HERE
               </p>
@@ -103,23 +102,6 @@ export function HomePage() {
                   <CheckCircle2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                   Verified completion certificates
                 </span>
-              </div>
-            </div>
-
-            {/* Hero Right Media (16:9 / full height balanced split) */}
-            <div className="xl:col-span-6">
-              <div className="relative aspect-[5/4] max-h-[460px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900">
-                <img
-                  src="/src/assets/images/hero_educore_campus_1797445267884.jpg"
-                  alt="Engineers collaborating at the EduCore technical training studio"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent p-6 pt-20 text-white">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">Learn by doing</p>
-                  <p className="mt-2 font-display text-xl font-semibold">Real projects. Practical confidence.</p>
-                  <p className="mt-2 text-sm text-slate-200">Guided labs for the systems you’ll build tomorrow.</p>
-                </div>
               </div>
             </div>
           </div>
