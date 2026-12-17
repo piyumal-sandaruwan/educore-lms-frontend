@@ -135,12 +135,9 @@ export function CourseDetailPage() {
     setEnrolling(true);
     try {
       await enrollInCourse(course.id);
-      setEnrollMessage(
-        user
-          ? 'Enrollment saved to your learner profile.'
-          : 'Signed in as Demo Student and saved enrollment.'
-      );
-    } finally {
+    setEnrollMessage('Added to My learning.')
+ } catch {setEnrollMessage('Enrollment failed. Please sign in again.')}
+ finally {
       setEnrolling(false);
     }
   };
@@ -535,7 +532,7 @@ export function CourseDetailPage() {
                 </div>
 
                 <div className="mt-5 space-y-2.5">
-                  {enrolled ? (
+                  {user?.role!=='student'?<Link className="block rounded-lg bg-blue-600 text-white text-sm font-semibold text-center py-3" to={user?'/instructor':'/login'}>{user?'Open teaching studio':'Sign in to enroll'}</Link>:enrolled ? (
                     <>
                       <div className="flex h-10 items-center justify-center gap-2 rounded-[10px] border border-emerald-200 bg-emerald-50 text-sm font-medium text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
                         <Check className="h-4 w-4" aria-hidden="true" />

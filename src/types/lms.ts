@@ -1,4 +1,4 @@
-export type UserRole = 'guest' | 'student' | 'instructor' | 'admin';
+export type UserRole = 'student' | 'instructor';
 
 export type CourseLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -99,7 +99,7 @@ export interface UserDto {
   id: string;
   fullName: string;
   email: string;
-  role: Exclude<UserRole, 'guest'>;
+  role: UserRole;
   organization?: string;
   initials: string;
   createdAt: string;
@@ -139,6 +139,6 @@ export interface RegisterRequestDto {
   fullName: string;
   email: string;
   password: string;
-  role: Exclude<UserRole, 'guest'>;
+  role: UserRole;
   organization?: string;
 }

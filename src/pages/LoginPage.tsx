@@ -1,15 +1,14 @@
 import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/src/components/ui/Button';
 import { Card, CardContent } from '@/src/components/ui/Card';
 import { Input, Label } from '@/src/components/ui/Input';
 import { useAuth } from '@/src/context/AuthContext';
-import type { UserRole } from '@/src/types/lms';
 
 export function LoginPage() {
-  const { login, switchRole, isAuthBusy } = useAuth();
-  const navigate = useNavigate();
+  const { login, isAuthBusy } = useAuth();
+  const { state } = useLocation();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -32,16 +31,9 @@ export function LoginPage() {
 
     try {
       await login({ email, password });
-      navigate('/courses');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in.');
     }
-  };
-
-  const handleQuickDemo = async (role: Exclude<UserRole, 'guest'>) => {
-    setError(null);
-    await switchRole(role);
-    navigate(role === 'student' ? '/courses' : `/${role}`);
   };
 
   return (
@@ -54,7 +46,9 @@ export function LoginPage() {
               Welcome back.
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              Your next milestone is waiting. Pick up where you left off.
+              {state?.registered
+                ? 'Account created. Sign in to open your dashboard.'
+                : 'Sign in with the email you used to register.'}
             </p>
 
             {error && (
@@ -69,7 +63,7 @@ export function LoginPage() {
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="login-email">Work or Academic Email</Label>
+                <Label htmlFor="login-email">Email address</Label>
                 <Input
                   id="login-email"
                   type="email"
@@ -125,91 +119,32 @@ export function LoginPage() {
                 to="/register"
                 className="font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
               >
-                Create a demo account
+                Create an account
               </Link>
             </p>
           </CardContent>
         </Card>
-
-        {/* Right: One-Click Demo Role Access */}
-        <Card className="auth-aside lg:col-span-5">
-          <CardContent className="flex h-full flex-col justify-between p-7">
-            <div>
-              <p className="font-mono-tabular text-xs font-semibold text-blue-600 dark:text-blue-400">
-                Instant Demo Access
-              </p>
-              <h2 className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">
-                Explore with a preconfigured role
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                Take a look around before signing in. Choose a demo profile to explore the courses and workspaces available to each role.
-              </p>
-
-              <div className="mt-6 space-y-3">
-                <button
-                  type="button"
-                  disabled={isAuthBusy}
-                  onClick={() => handleQuickDemo('student')}
-                  className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-blue-600 cursor-pointer"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      Alex Mercer
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Student · Enrolled in NET-201
-                    </p>
-                  </div>
-                  <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                    Use Role
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isAuthBusy}
-                  onClick={() => handleQuickDemo('instructor')}
-                  className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-blue-600 cursor-pointer"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      Dr. Henrik Lindqvist
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Instructor · Network Faculty
-                    </p>
-                  </div>
-                  <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                    Use Role
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isAuthBusy}
-                  onClick={() => handleQuickDemo('admin')}
-                  className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-blue-600 cursor-pointer"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      Rachel Sterling
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Administrator · Academic Ops
-                    </p>
-                  </div>
-                  <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                    Use Role
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <p className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              Demo credentials stay strictly on your browser and never contact external servers.
+        <aside className="lg:col-span-5 rounded-2xl overflow-hidden bg-slate-950 text-white">
+          <img
+            alt=""
+            className="w-full h-44 object-cover"
+            src="/src/assets/images/hero_educore_campus_1797445267884.jpg"
+          />
+          <div className="p-7 space-y-5 text-sm text-slate-300">
+            <h2 className="font-semibold text-xl text-white">One campus, two workspaces</h2>
+            <p>
+              <strong className="block text-blue-300 mb-1">Students</strong>Enroll in courses and
+              follow your progress from My learning.
             </p>
-          </CardContent>
-        </Card>
+            <p>
+              <strong className="block text-teal-300 mb-1">Lecturers</strong>Outline lessons and
+              save course drafts in Teaching studio.
+            </p>
+            <p className="border-t border-slate-700 pt-4 text-xs">
+              Accounts and work are saved in this browser only. Use a unique practice password.
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   );

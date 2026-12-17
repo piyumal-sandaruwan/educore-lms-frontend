@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/src/components/ui/Button';
@@ -14,7 +14,7 @@ export function RegisterPage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
-  const [role, setRole] = useState<Exclude<UserRole, 'guest'>>('student');
+  const [role, setRole] = useState<UserRole>('student');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -50,7 +50,7 @@ export function RegisterPage() {
         role,
         organization,
       });
-      navigate('/courses');
+      navigate('/login', { replace: true, state: { registered: true } });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to create account.');
     }
@@ -62,10 +62,10 @@ export function RegisterPage() {
         <Card className="overflow-hidden border-t-4 border-t-blue-600 lg:col-span-7">
           <CardContent className="p-7 sm:p-9">
             <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Start your next chapter.
+              Create your account
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              Create a demo account to save courses and explore your learning workspace.
+              Choose your role now. It determines which dashboard opens when you sign in.
             </p>
 
             {error && (
@@ -98,13 +98,10 @@ export function RegisterPage() {
                   <Select
                     id="reg-role"
                     value={role}
-                    onChange={(e) =>
-                      setRole(e.target.value as Exclude<UserRole, 'guest'>)
-                    }
+                    onChange={(e) => setRole(e.target.value as UserRole)}
                   >
-                    <option value="student">Student / Learner</option>
-                    <option value="instructor">Instructor / Author</option>
-                    <option value="admin">Academic Administrator</option>
+                    <option value="student">Student</option>
+                    <option value="instructor">Lecturer</option>
                   </Select>
                 </div>
               </div>
@@ -179,7 +176,7 @@ export function RegisterPage() {
               </div>
 
               <Button type="submit" disabled={isAuthBusy} size="lg" className="w-full">
-                {isAuthBusy ? 'Creating Account...' : 'Create Demo Account'}
+                {isAuthBusy ? 'Creating Account...' : 'Create account'}
               </Button>
             </form>
 
@@ -194,31 +191,27 @@ export function RegisterPage() {
             </p>
           </CardContent>
         </Card>
-
-        <Card className="auth-aside lg:col-span-5">
-          <CardContent className="p-7">
-            <p className="font-mono-tabular text-xs font-semibold text-blue-600 dark:text-blue-400">
-              EduCore Membership
+        <aside className="lg:col-span-5 rounded-2xl overflow-hidden bg-slate-950 text-white">
+          <img
+            alt=""
+            className="w-full h-44 object-cover"
+            src="/src/assets/images/hero_educore_campus_1797445267884.jpg"
+          />
+          <div className="p-7 space-y-5 text-sm text-slate-300">
+            <h2 className="font-semibold text-xl text-white">One campus, two workspaces</h2>
+            <p>
+              <strong className="block text-blue-300 mb-1">Students</strong>Enroll in courses and
+              follow your progress from My learning.
             </p>
-            <h2 className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">
-              Included with your workspace profile
-            </h2>
-            <ul className="mt-5 space-y-3.5 text-sm text-slate-600 dark:text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <span>Full access to browse all 8 technical syllabi and preview core modules.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <span>Persistent course enrollment tracking saved directly in your browser.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <span>Role-aware architecture prepared for ASP.NET Core REST API integration.</span>
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
+            <p>
+              <strong className="block text-teal-300 mb-1">Lecturers</strong>Outline lessons and
+              save course drafts in Teaching studio.
+            </p>
+            <p className="border-t border-slate-700 pt-4 text-xs">
+              Accounts and work are saved in this browser only. Use a unique practice password.
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import {useAuth} from '@/src/context/AuthContext'
 import { ArrowRight, CheckCircle2, Cpu, Globe, Lock, Server } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -23,6 +24,7 @@ const CATEGORY_ICON_MAP: Record<string, typeof Globe> = {
 };
 
 export function HomePage() {
+  const {user}=useAuth()
   const [featuredCourses, setFeaturedCourses] = useState<CourseDto[]>([]);
   const [categories, setCategories] = useState<CategoryDto[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialDto[]>([]);
@@ -61,7 +63,7 @@ export function HomePage() {
           <div className="max-w-3xl">
             <div className="flex flex-col justify-center">
               <p className="section-eyebrow">
-                YOUR NEXT CHAPTER STARTS HERE
+                EDUCORE TECHNICAL ACADEMY
               </p>
               <h1
                 className="mt-3 font-display font-bold tracking-tight text-slate-900 dark:text-white"
@@ -74,7 +76,7 @@ export function HomePage() {
                 <BlurText text="Build real skills. Shape what comes next." />
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                Turn curiosity into capability. Explore hands-on courses in networking, cloud, security, and software engineering — with a clear path from your first lesson to your next milestone.
+                Explore networking, cloud, security and software engineering. Sign up as a student to follow a course or as a lecturer to plan your lessons.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -306,15 +308,15 @@ export function HomePage() {
                 Ready to start a structured technical track?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Choose a subject, follow a learning track, and build your skills one lesson at a time. Create a free demo account to save the courses that interest you.
+                Choose a subject, follow a learning track, and build your skills one lesson at a time.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                to="/register"
+                to={user?"/dashboard":"/register"}
                 className="inline-flex h-11 items-center justify-center rounded-lg bg-blue-600 px-6 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
               >
-                Create Learner Account
+                {user?'My dashboard':'Create account'}
               </Link>
               <Link
                 to="/courses"

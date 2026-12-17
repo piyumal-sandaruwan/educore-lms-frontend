@@ -1,94 +1,107 @@
-import { ArrowUpRight, GraduationCap, Menu, Moon, Sun } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
-import { useAuth } from "@/src/context/AuthContext";
-import { useTheme } from "@/src/context/ThemeContext";
-import { cn } from "@/src/lib/utils";
-
-export function TopBar({
-  onOpenMobileSidebar,
-}: {
-  onOpenMobileSidebar: () => void;
-}) {
-  const { user } = useAuth();
+import { useState } from 'react';
+import { GraduationCap, Menu, Sun, Moon, LogOut } from 'lucide-react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/src/context/AuthContext';
+import { useTheme } from '@/src/context/ThemeContext';
+import { Sheet } from '../ui/Sheet';
+export function TopBar() {
+  const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const workspace = user ? `/${user.role}` : "/login";
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-      isActive
-        ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-        : "text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white",
-    );
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const links = [
+    ['/', 'Home'],
+    ['/courses', 'Courses'],
+    ['/tracks', 'Learning tracks'],
+  ];
+  const navigation = links.map(([to, label]) => (
+    <NavLink
+      key={to}
+      to={to}
+      onClick={() => setOpen(false)}
+      className={({ isActive }) =>
+        'py-3 text-sm font-medium ' +
+        (isActive
+          ? 'text-blue-600 dark:text-blue-400'
+          : 'text-muted-foreground hover:text-foreground')
+      }
+    >
+      {label}
+    </NavLink>
+  ));
+  const signOut = (
+    <button
+      onClick={async () => {
+        setOpen(false);
+        await logout();
+        navigate('/', { replace: true });
+      }}
+      className="flex items-center gap-2 py-3 text-sm"
+    >
+      <LogOut size={16} />
+      Sign out
+    </button>
+  );
+  const dashboard = user ? (
+    <Link
+      to={'/' + user.role}
+      onClick={() => setOpen(false)}
+      className="font-semibold text-sm text-blue-600 dark:text-blue-400"
+    >
+      {user.role === 'student' ? 'My learning' : 'Teaching studio'}
+    </Link>
+  ) : null;
   return (
-    <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between gap-3 border-b border-slate-200/80 bg-white/90 px-3 backdrop-blur-xl sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-950/90">
-      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          onClick={onOpenMobileSidebar}
-          aria-label="Open navigation menu"
-          aria-controls="mobile-navigation"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
-        >
-          <Menu className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 font-display text-lg font-bold sm:text-xl tracking-tight"
-        >
-          <span className="hidden h-9 w-9 items-center justify-center rounded-xl bg-blue-600 min-[360px]:flex text-white">
-            <GraduationCap className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span>
-            EduCore<span className="text-blue-600">.</span>
-          </span>
-        </Link>
-      </div>
-      <nav
-        aria-label="Primary navigation"
-        className="hidden items-center gap-1 xl:flex"
-      >
-        <NavLink to="/" end className={linkClass}>
-          Overview
-        </NavLink>
-        <NavLink to="/courses" className={linkClass}>
-          Courses
-        </NavLink>
-        <NavLink to="/tracks" className={linkClass}>
-          Learning tracks
-        </NavLink>
-      </nav>
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={
-            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-          }
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
-        >
-          {theme === "dark" ? (
-            <Sun className="h-4 w-4" />
+    <>
+      <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
+        <div className="mx-auto max-w-6xl flex items-center gap-3 sm:gap-6 px-4 sm:px-6 lg:px-8 h-18">
+          <button aria-label="Open menu" className="lg:hidden" onClick={() => setOpen(true)}>
+            <Menu size={21} />
+          </button>
+          <Link to="/" className="flex items-center gap-2 font-bold tracking-tight sm:text-xl">
+            <GraduationCap className="hidden sm:block text-blue-600" />
+            EduCore
+          </Link>
+          <nav className="hidden lg:flex gap-6">{navigation}</nav>
+          <button className="ml-auto p-1" onClick={toggleTheme} aria-label="Toggle theme">
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          {user ? (
+            <>
+              {dashboard}
+              <div className="hidden lg:flex items-center gap-4">
+                <span className="rounded-full bg-muted p-2 text-xs font-bold">{user.initials}</span>
+                {signOut}
+              </div>
+            </>
           ) : (
-            <Moon className="h-4 w-4" />
+            <>
+              <Link className="text-sm font-medium" to="/login">
+                Sign in
+              </Link>
+              <Link
+                className="hidden sm:block bg-blue-600 rounded-lg text-sm font-semibold text-white px-4 py-2.5"
+                to="/register"
+              >
+                Create account
+              </Link>
+            </>
           )}
-        </button>
-        <Link
-          to={workspace}
-          className="hidden text-sm font-semibold text-slate-600 sm:block dark:text-slate-300"
-        >
-          {user ? "My workspace" : "Sign in"}
-        </Link>
-        <Link
-          to={user ? "/courses" : "/register"}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700 sm:px-4 sm:text-sm"
-        >
-          {user ? "Explore courses" : "Get started"}
-          <ArrowUpRight
-            className="hidden h-4 w-4 sm:block"
-            aria-hidden="true"
-          />
-        </Link>
-      </div>
-    </header>
+        </div>
+      </header>
+      <Sheet title="EduCore" side="left" open={open} onOpenChange={setOpen}>
+        <nav className="flex flex-col gap-3">
+          {navigation}
+          {dashboard}
+          {user ? (
+            signOut
+          ) : (
+            <Link to="/register" className="text-blue-600" onClick={() => setOpen(false)}>
+              Create account
+            </Link>
+          )}
+        </nav>
+      </Sheet>
+    </>
   );
 }

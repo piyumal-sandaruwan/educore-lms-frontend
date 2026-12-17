@@ -3,7 +3,7 @@ import type {
   CourseDto,
   InstructorDto,
   TestimonialDto,
-  UserDto,
+
 } from '@/src/types/lms';
 
 export const MOCK_CATEGORIES: CategoryDto[] = [
@@ -908,33 +908,3 @@ export const MOCK_TESTIMONIALS: TestimonialDto[] = [
     initials: 'CM',
   },
 ];
-
-export const DEMO_USERS: Record<'student' | 'instructor' | 'admin', UserDto> = {
-  student: {
-    id: 'usr-student-01',
-    fullName: 'Alex Mercer',
-    email: 'alex.mercer@educore.edu',
-    role: 'student',
-    organization: 'Northstar Systems Cohort',
-    initials: 'AM',
-    createdAt: '2026-09-12T08:30:00Z',
-  },
-  instructor: {
-    id: 'usr-instructor-01',
-    fullName: 'Dr. Henrik Lindqvist',
-    email: 'henrik.lindqvist@educore.edu',
-    role: 'instructor',
-    organization: 'EduCore Network Systems Faculty',
-    initials: 'HL',
-    createdAt: '2025-01-15T10:00:00Z',
-  },
-  admin: {
-    id: 'usr-admin-01',
-    fullName: 'Rachel Sterling',
-    email: 'rachel.sterling@educore.edu',
-    role: 'admin',
-    organization: 'EduCore Academic Operations',
-    initials: 'RS',
-    createdAt: '2024-06-01T09:00:00Z',
-  },
-};
